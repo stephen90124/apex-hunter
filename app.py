@@ -457,3 +457,16 @@ if n_events > 0:
 else:
     st.header("階段 4：回測驗證")
     st.warning("請先在階段 2 找到有效的大漲事件才能回測。")
+    st.divider()
+
+# ════════════════════════════════════════════
+# v2：成交量異常偵測
+# ════════════════════════════════════════════
+from signals.stage2_volume import show_volume_section
+show_volume_section(
+    selected, all_tickers, start_date, end_date,
+    volume_multiplier=1.5,   # 從 2.0 降到 1.5
+    volume_ma_days=20,
+    price_change_max=2.0,    # 從 1.0 放寬到 2.0
+    high_52w_pct=0.85        # 從 0.95 放寬到 0.85
+)
